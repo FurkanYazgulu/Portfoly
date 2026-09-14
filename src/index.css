@@ -1,0 +1,47 @@
+/* 
+  EĞİTİM NOTU: CSS ve Tailwind Direktifleri Nedir?
+  --------------------------------------------------------------------------
+  CSS (Cascading Style Sheets), HTML iskeletine "makyaj" yaptığımız, renkleri,
+  boşlukları ve şekilleri belirlediğimiz dildir.
+  
+  Tailwind CSS ise hazır sınıflar (class'lar) sunan bir kütüphanedir.
+  Aşağıdaki 3 satır Tailwind'in tüm hazır güçlerini projeye dahil eder:
+  1. @tailwind base; -> Tarayıcıların varsayılan stil garipliklerini sıfırlar (Reset CSS).
+  2. @tailwind components; -> Bileşen bazlı hazır sınıfları yükler.
+  3. @tailwind utilities; -> 'bg-red-500', 'flex', 'p-4' gibi binlerce hızlandırıcı sınıfı yükler.
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Sayfanın yumuşak kayması (Smooth Scroll):
+  Menüdeki linke tıklandığında küt diye atlamak yerine yağ gibi süzülmesini sağlar.
+*/
+html {
+  scroll-behavior: smooth;
+}
+
+/* 
+  Özel Koyu Tema Kaydırma Çubuğu (Scrollbar):
+  Varsayılan beyaz Windows kaydırma çubuğu yerine koyu kırmızı-gri tasarım uygularız.
+*/
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  /* zinc-800 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+  /* red-500: Fareyle üstüne gelince kırmızı parlar */
+}
