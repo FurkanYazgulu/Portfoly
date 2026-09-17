@@ -35,17 +35,39 @@ const TwitterIcon = () => (
  * ve sayfanın en tepesine hızlıca dönmeyi sağlayan kapanış bölümüdür.
  */
 const Footer = () => {
-  // Sayfanın en tepesine yumuşakça kaydırma fonksiyonu
+  /**
+   * EĞİTİM NOTU: Başa Dön (Scroll to Top) Fonksiyonu
+   * --------------------------------------------------------------------------
+   * Tarayıcının standart 'window.scrollTo' fonksiyonuna 'behavior: smooth'
+   * parametresi vererek sayfanın yukarı doğru yağ gibi süzülerek kaymasını sağlarız.
+   */
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
+    /* 
+      EĞİTİM NOTU - Footer Kapsayıcısı:
+      - 'id="contact"': Navbar'daki veya butonlardaki 'İletişim' bağlantıları buraya kaydırır.
+      - 'bg-[#0b0b0c]': Sayfanın geri kalanından (#121212) bir ton daha derin, estetik koyu renk.
+      - 'border-t border-zinc-900': Üst bölümlerle arayı ayıran çok ince, şık koyu çizgi.
+    */
     <footer id="contact" className="bg-[#0b0b0c] border-t border-zinc-900 py-12 text-zinc-400">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      {/* 
+        EĞİTİM NOTU - 3 Kolonlu Simetrik Grid Mimarisi:
+        'grid-cols-1 md:grid-cols-3':
+        Standart 'flex justify-between' kullanıldığında sol ve sağ blokların yazı uzunlukları
+        farklı olduğu için ortadaki eleman hafifçe sağa veya sola kayar.
+        Ancak 3 eşit parçalı 'grid' kullandığımızda:
+        - 1. Kolon: Sol tarafa yaslanır (Logo & Unvan).
+        - 2. Kolon: Matematiksel olarak sayfanın TAM ORTASINA kilitlenir (Sosyal Medya İkonları).
+        - 3. Kolon: Sağ tarafa yaslanır (Telif Hakkı ve Yukarı Çık Butonu).
+      */}
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-6">
 
-        {/* SOL: LOGO VE KISA SLOGAN */}
-        <div className="flex flex-col items-center md:items-start">
+        {/* 1. SÜTUN (SOL): LOGO VE KISA SLOGAN */}
+        <div className="flex flex-col items-center md:items-start text-center md:text-left">
           <div className="flex items-center gap-1">
             <span className="text-2xl font-black text-red-500">Y</span>
             <span className="text-2xl font-bold text-white">azgülü</span>
@@ -55,13 +77,17 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* ORTA: SOSYAL MEDYA İKONLARI */}
-        <div className="flex items-center space-x-4">
+        {/* 
+          2. SÜTUN (TAM MERKEZ): SOSYAL MEDYA İKONLARI
+          - 'space-x-6': İkonlar arasında 24px rahat dokunma ve tıklama mesafesi bırakır.
+          - 'mailto:': E-posta linkine tıklandığında ziyaretçinin varsayılan e-posta istemcisini (Outlook, Gmail vb.) açar.
+        */}
+        <div className="flex items-center justify-center space-x-6">
           {[
-            { icon: <GithubIcon />, href: 'https://github.com', label: 'GitHub' },
-            { icon: <LinkedinIcon />, href: 'https://linkedin.com', label: 'LinkedIn' },
+            { icon: <GithubIcon />, href: 'https://github.com/FurkanYazgulu', label: 'GitHub' },
+            { icon: <LinkedinIcon />, href: 'https://www.linkedin.com/in/furkan-yazg%C3%BCl%C3%BC-8b2281355/', label: 'LinkedIn' },
             { icon: <TwitterIcon />, href: 'https://x.com', label: 'Twitter / X' },
-            { icon: <Mail size={16} />, href: 'mailto:contact@example.com', label: 'Email' },
+            { icon: <Mail size={16} />, href: 'mailto:yazgulufurkan6@gmail.com', label: 'Email' },
           ].map((item) => (
             <a
               key={item.label}
@@ -70,9 +96,10 @@ const Footer = () => {
               rel="noopener noreferrer"
               aria-label={item.label}
               /* 
-                - 'p-2.5 rounded-full': İkonun etrafına yuvarlak bir alan açar.
+                - 'p-2.5 rounded-full': İkonun etrafına dairesel bir buton açar.
                 - 'bg-zinc-900 border border-zinc-800': Koyu zemin ve ince çerçeve.
                 - 'hover:border-red-500 hover:text-red-500': Üstüne gelince kırmızı parlar.
+                - 'hover:shadow-lg hover:shadow-red-500/20': Kırmızı ışıltı yayar.
               */
               className="p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-red-500 hover:border-red-500 hover:shadow-lg hover:shadow-red-500/20 transition-all duration-300"
             >
@@ -81,11 +108,15 @@ const Footer = () => {
           ))}
         </div>
 
-        {/* SAĞ: TELİF HAKKI VE TEPENİN BUTONU */}
-        <div className="flex items-center gap-4 text-xs text-zinc-500">
+        {/* 3. SÜTUN (SAĞ): TELİF HAKKI VE TEPENİN BUTONU */}
+        <div className="flex items-center justify-center md:justify-end gap-4 text-xs text-zinc-500">
           <p>© {new Date().getFullYear()} Furkan Yazgülü. Tüm hakları saklıdır.</p>
 
-          {/* En yukarı çıkma butonu */}
+          {/* 
+            EN YUKARI ÇIK BUTONU:
+            Sayfa kaydırıldıktan sonra tek tıklamayla en başa dönmeyi sağlar.
+            - 'hover:bg-red-600': Fareyle üzerine gelince kırmızı dolar.
+          */}
           <button
             onClick={scrollToTop}
             aria-label="Yukarı Çık"
