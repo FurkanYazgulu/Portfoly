@@ -10,6 +10,13 @@
 
 /** @type {import('tailwindcss').Config} */
 export default {
+  // EĞİTİM NOTU: darkMode: 'class'
+  // -------------------------------------------------------------
+  // Bu ayar sayesinde Tailwind, HTML kök elemanında (<html class="dark">)
+  // "dark" sınıfı olup olmadığına bakar. Varsa "dark:..." ile başlayan
+  // stilleri devreye alır, yoksa varsayılan aydınlık (light) stilleri kullanır.
+  darkMode: 'class',
+
   // Projemizdeki tüm JSX ve HTML dosyalarını taramasını söylüyoruz
   content: [
     "./index.html",
@@ -26,6 +33,17 @@ export default {
       fontFamily: {
         // Modern ve okunaklı Inter yazı tipi
         sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      // Modal ve açılır menü gibi bileşenlerin yumuşak görünmesi için
+      // fadeIn animasyonu tanımlıyoruz
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+      },
+      animation: {
+        fadeIn: 'fadeIn 0.2s ease-out forwards',
       },
     },
   },

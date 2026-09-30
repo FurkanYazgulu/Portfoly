@@ -1,66 +1,62 @@
 import React from 'react';
 
-/**
- * EĞİTİM NOTU: Bileşenleri (Components) İçe Aktarma (Import):
- * --------------------------------------------------------------------------
- * Tıpkı bir araba fabrikasında motoru, kapıyı ve tekerlekleri ayrı ayrı üretip
- * montaj hattında birleştirdiğimiz gibi;
- * biz de 'Navbar', 'Hero', 'About', 'Services' ve 'Footer' bileşenlerimizi
- * kendi özel dosyalarında hazırladık ve şimdi 'App.jsx' ana montaj hattında birleştiriyoruz!
- */
+// Daha önce ayrı ayrı dosyalarda hazırladığımız bileşenleri buraya içeri alıyoruz.
+// Her biri kendi klasöründeki (./components/) kendi .jsx dosyasından geliyor.
+// Bunu bir yapbozun parçalarını bir araya toplamak gibi düşünebilirsin:
+// Navbar, Hero, About, Services, Footer -> her biri ayrı ayrı hazırlandı, burada birleştiriliyor.
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-/**
- * EĞİTİM NOTU: App Fonksiyonu ve JSX Nedir?
- * --------------------------------------------------------------------------
- * 'App' fonksiyonu sitemizin ana gövdesidir.
- * Döndürdüğü (return ettiği) şey HTML gibi görünse de aslında 'JSX' (JavaScript XML) adını alır.
- * JSX sayesinde HTML'in içine JavaScript mantıkları, döngüler ve değişkenler gömebiliriz.
- */
+// App: sitenin en tepesindeki ana bileşen. Diğer tüm bölümleri (Navbar, Hero, About, Services, Contact, Footer)
+// belirli bir sırayla bir araya getirip ekrana basan "montaj" fonksiyonu.
 function App() {
   return (
-    /* 
-      EĞİTİM NOTU - Kök Kapsayıcı (Root Container):
-      - 'min-h-screen': Sayfanın boyu ne olursa olsun ekranın en az %100'ünü kaplasın.
-      - 'bg-[#121212]': Kullanıcımızın istediği koyu grimsi siyah arka plan rengi.
-      - 'text-white': Varsayılan yazı rengini parlak beyaz yapar.
-      - 'flex flex-col': İçindeki bölümleri yukarıdan aşağıya düzenli bir sıra halinde dizer.
-      - 'selection:bg-red-600 selection:text-white': Fareyle sayfadaki herhangi bir yazıyı 
-        seçtiğinizde (mavi yerine) canlı kırmızı renkle vurgular! (İnanılmaz havalı bir detay).
-    */
-    <div className="min-h-screen bg-[#121212] text-white flex flex-col selection:bg-red-600 selection:text-white">
+    // Bu en dıştaki <div>, tüm sitenin sarmalayıcı kutusu.
+    // min-h-screen: içerik az olsa bile bu kutunun yüksekliği en az ekran kadar olsun
+    // (böylece footer sayfanın ortasında asılı kalmaz, en altta durur).
+    // bg-slate-50 text-zinc-900: Aydınlık (light) modda ferah ve modern gri-beyaz zemin + koyu metin.
+    // dark:bg-[#121212] dark:text-white: Karanlık (dark) modda antrasit koyu zemin + beyaz metin.
+    // transition-colors duration-300: Aydınlık ve karanlık mod arasında geçerken renklerin yumuşakça değişmesini sağlar.
+    // flex flex-col: içindeki bölümleri (Navbar, main, Footer) yukarıdan aşağıya, dikey sırayla dizer.
+    // selection:bg-red-600 selection:text-white: kullanıcı fareyle sayfadaki bir metni seçtiğinde
+    // (mouse ile sürükleyip işaretlediğinde), o seçili alanın rengini kırmızıya çevirir.
+    <div className="min-h-screen bg-slate-50 text-zinc-900 dark:bg-[#121212] dark:text-white flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
       
-      {/* 1. BÖLÜM: Üst Gezinme Menüsü (Sticky Navbar) */}
+      {/* 1. Üstte, her zaman görünen menü çubuğu */}
       <Navbar />
 
-      {/* 
-        ANA İÇERİK ALANI (<main>):
-        Arama motorlarına (Google) ve tarayıcıya "Sitemin asıl gövdesi burasıdır" der.
-        'flex-grow': Eğer içerik kısa kalsa bile footer'ı en aşağıya iter, sayfanın kopuk durmasını engeller.
-      */}
+      {/* <main>: sayfanın "asıl içerik" kısmını saran, arama motorları ve ekran okuyucular için
+          anlamlı (semantik) bir HTML etiketi.
+          flex-grow: bu kutunun mümkün olduğunca yer kaplamasını, yani Navbar ve Footer arasındaki
+          TÜM boşluğu doldurmasını sağlar. Bu sayede içerik kısa olsa bile Footer sayfanın
+          ortasında kalmaz, hep en altta durur. */}
       <main className="flex-grow">
         
-        {/* 2. BÖLÜM: Karşılama Alanı (Hero - Dağ manzarası, yuvarlak profil, Razan Smith başlığı) */}
+        {/* 2. Karşılama (giriş) bölümü: profil fotoğrafı, isim, unvan */}
         <Hero />
 
-        {/* 3. BÖLÜM: Hakkımda (About Me - Dikey fotoğraf, Discover başlığı, bilgi ızgarası, Download CV butonu) */}
+        {/* 3. Hakkımda bölümü: biyografi, teknoloji etiketleri, kişisel bilgiler, CV butonu */}
         <About />
 
-        {/* 4. BÖLÜM: Hizmetler (My Services - 3'lü kırmızı çerçeveli kart ızgarası) */}
+        {/* 4. Hizmetler bölümü: 3'lü kart ızgarası */}
         <Services />
+
+        {/* 5. İletişim bölümü: etkileşimli form, iletişim ve konum kartları, kopyalanabilir e-posta */}
+        <Contact />
 
       </main>
 
-      {/* 5. BÖLÜM: Sayfa Sonu (Footer - Sosyal linkler, telif hakkı ve yukarı çık butonu) */}
+      {/* 6. En altta, her sayfada sabit duran alt bilgi (footer) */}
       <Footer />
 
     </div>
   );
 }
 
-// Bu ana bileşeni 'main.jsx' dosyasında ekrana çizdirmek için dışa aktarıyoruz (export)
+// Bu bileşeni dışa açıyoruz ki main.jsx (React'ın uygulamayı ekrana ilk çizdiği dosya)
+// bunu import edip sayfaya basabilsin.
 export default App;
