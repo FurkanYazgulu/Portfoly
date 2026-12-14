@@ -1,56 +1,25 @@
-/* Bu 3 satır, Tailwind CSS'in hazır stil kütüphanesini projeye dahil eder.
-   Tailwind, "bg-red-500", "flex", "p-4" gibi binlerce hazır sınıf sunan bir CSS aracıdır;
-   sen HTML/JSX içinde bu sınıfları yazdıkça, derleme sırasında Tailwind bunlara
-   karşılık gelen gerçek CSS kurallarını otomatik üretir. */
-
-/* Tarayıcıların kendi varsayılan stillerini (buton kenarlıkları, başlık boşlukları vs.)
-   sıfırlayıp herkes için aynı temiz başlangıç noktasını oluşturur. */
 @tailwind base;
-
-/* Tailwind'in "component" adı verilen, birden fazla sınıfı gruplayan hazır kalıplarını yükler
-   (bu proje muhtemelen bunları doğrudan kullanmıyor ama standart kurulumun bir parçasıdır). */
 @tailwind components;
-
-/* "bg-red-500", "flex", "rounded-xl" gibi kullandığın TÜM küçük yardımcı (utility) sınıfları
-   burada projeye dahil edilir. Bu satır olmadan Tailwind sınıflarının hiçbiri çalışmaz. */
 @tailwind utilities;
 
-/* html elemanına uygulanan bu kural, sayfa içi linklere (örn. "#about") tıklandığında
-   tarayıcının o bölüme aniden zıplaması yerine yumuşak bir şekilde kaymasını sağlar.
-   Navbar'daki menü linklerinin akıcı görünmesinin bir sebebi de budur (diğer sebebi ise
-   Navbar.jsx içindeki JavaScript ile yapılan scrollIntoView çağrısıdır). */
 html {
   scroll-behavior: smooth;
+  background-color: #000000;
 }
 
-/* Aşağıdaki 4 kural, tarayıcının sağ kenarındaki kaydırma çubuğunun (scrollbar) görünümünü
-   özelleştirir. "::-webkit-scrollbar" gibi "::" ile başlayan seçiciler, normal bir HTML
-   elemanını değil, tarayıcının kendi ürettiği bir arayüz parçasını hedefler.
-   Not: Bu özelleştirme sadece Chrome, Edge, Safari gibi WebKit/Blink tabanlı tarayıcılarda
-   çalışır (Firefox'ta farklı bir yöntem gerekir, o yüzden Firefox'ta scrollbar farklı görünebilir). */
-
-/* Kaydırma çubuğunun genel genişliği: 8 piksel (ince ve zarif bir çubuk) */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
-/* Kaydırma çubuğunun arkasındaki "yol"un (track) rengi: sitenin ana arka plan rengiyle aynı,
-   böylece scrollbar sayfayla kaynaşmış gibi durur, göze batmaz */
 ::-webkit-scrollbar-track {
-  background: #121212;
+  background: #000000;
 }
 
-/* Kaydırma çubuğunun sürüklenen "tutamak" kısmı (thumb): koyu gri (zinc-800 tonunda)
-   ve rounded köşeli, standart gri/beyaz Windows scrollbar'ından çok daha estetik durur */
 ::-webkit-scrollbar-thumb {
   background: #27272a;
-  /* zinc-800 */
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
-/* Fare, kaydırma çubuğunun tutamağının üzerine geldiğinde rengi kırmızıya döner,
-   sitenin genel kırmızı vurgu temasıyla uyumlu, küçük ama şık bir detay */
 ::-webkit-scrollbar-thumb:hover {
-  background: #ef4444;
-  /* red-500: Fareyle üstüne gelince kırmızı parlar */
+  background: #52525b;
 }

@@ -1,42 +1,28 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 /**
- * EĞİTİM NOTU: React Context API ve Tema Yönetimi (Dark/Light Mode)
- * ---------------------------------------------------------------------------------
- * Neden Context Kullanıyoruz?
- * Bir portfolyoda tema (aydınlık/karanlık mod) bilgisine Navbar, Butonlar ve sayfanın
- * farklı yerleri ihtiyaç duyabilir. Normalde bu bilgiyi "prop" olarak en tepeden en aşağıya
- * tek tek aktarmak gerekir (buna "Prop Drilling" denir ve yönetimi zordur).
- * 
- * "Context API" ise sanki bir radyo yayını gibidir:
- * 1. ThemeContext.Provider bu yayını yapar (temayı ve değiştirme fonksiyonunu sunar).
- * 2. İsteyen her alt bileşen "useTheme()" kancasıyla (hook) bu yayını dinler ve kullanır.
- * 
- * localStorage ve Tailwind darkMode Entegrasyonu:
- * - Kullanıcının tercihi (dark veya light) tarayıcının yerel hafızasına (localStorage)
- *   kaydedilir. Sayfa yenilense veya kapatılıp açılsa bile tercih hatırlanır.
- * - Tailwind'in 'class' modunda çalışabilmesi için <html> etiketine "dark" sınıfı
- *   eklenir veya kaldırılır (document.documentElement.classList).
+ * Tema Yönetimi (Dark / Light Mode) — Context API
+ * ─────────────────────────────────────────────────
+ * Tema bilgisini "prop drilling" yapmadan (her bileşene tek tek aktarmadan) tüm
+ * uygulamaya sunmak için Context kullanılıyor. Radyo yayını gibi düşün:
+ *   - ThemeProvider yayını başlatır (temayı ve toggleTheme'i sağlar)
+ *   - İsteyen herhangi bir alt bileşen useTheme() ile bu yayına bağlanır
+ *
+ * localStorage: Kullanıcının seçimi saklanır; sayfa yenilense de tercih korunur.
+ * Tailwind 'class' modu: <html> etiketine "dark" sınıfı eklenip kaldırılarak çalışır.
  */
 
-// 1. Context nesnemizi oluşturuyoruz
 const ThemeContext = createContext();
 
-// 2. Temayı tüm uygulamaya sağlayan Provider (Sağlayıcı) bileşeni
+// ThemeProvider: tüm uygulamayı sarmalar ve tema değerlerini aşağıya aktarır
 export const ThemeProvider = ({ children }) => {
-  // Başlangıç temasını belirliyoruz:
-  // 1. Önce kullanıcının daha önceden seçip localStorage'a kaydettiği bir tema var mı bakarız.
-  // 2. Yoksa, varsayılan olarak projenin orijinal koyu temasını ('dark') seçeriz.
+  // Başlangıç teması: önce localStorage'a bakılır, yoksa varsayılan 'dark'
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('portfolio_theme');
-    if (savedTheme) {
-      return savedTheme;
-    }
-    // Varsayılan olarak karanlık mod ile başla
-    return 'dark';
+    return savedTheme ?? 'dark';
   });
 
-  // Tema her değiştiğinde bu useEffect çalışır:
+  // Tema değişince <html> sınıfını güncelle ve localStorage'a yaz
   useEffect(() => {
     const root = document.documentElement; // <html> elemanı
 
@@ -46,20 +32,19 @@ export const ThemeProvider = ({ children }) => {
       root.classList.remove('dark');
     }
 
-    // Kullanıcının tercihini tarayıcı hafızasına (localStorage) yaz
-    localStorage.setItem('portfolio_theme', theme);
-  }, [theme]); // [theme]: Sadece tema değeri değiştiğinde çalıştır
+    localStorage.setItem('portfolio_theme', theme); // [theme]: sadece tema değişince çalışır
+  }, [theme]);
 
-  // Temayı tersine çeviren (açıksa kapatan, kapalıysa açan) pratik fonksiyon
+  // Temayı ters çevirir (dark → light, light → dark)
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
   };
 
-  // Alt bileşenlerin erişebileceği değerler paketi
+  // Alt bileşenlere sunulan değerler
   const value = {
-    theme,              // 'dark' veya 'light' metni
-    isDark: theme === 'dark', // boolean (true / false) - kontrolleri çok kolaylaştırır
-    toggleTheme,        // temayı değiştiren tetikleyici fonksiyon
+    theme,                       // 'dark' | 'light'
+    isDark: theme === 'dark',    // boolean — koşullu render için kullanışlı
+    toggleTheme,                 // temayı değiştiren tetikleyici
   };
 
   return (
@@ -69,8 +54,7 @@ export const ThemeProvider = ({ children }) => {
   );
 };
 
-// 3. Kolay kullanım için özel kanca (Custom Hook)
-// Artık bileşenlerde sadece `const { theme, toggleTheme, isDark } = useTheme();` yazmak yeterlidir!
+// useTheme: bileşenlerde `const { theme, toggleTheme, isDark } = useTheme();` ile kullanılır
 export const useTheme = () => {
   const context = useContext(ThemeContext);
   if (!context) {
