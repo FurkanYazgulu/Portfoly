@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
+// Menüde gösterilecek sayfa içi bölüm bağlantıları
 const navLinks = [
   { name: 'Anasayfa', href: '#home' },
   { name: 'Hizmetler', href: '#services' },
@@ -13,6 +14,7 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
+  // Sayfa kaydırıldıkça ekranda görünen bölümü tespit edip aktif menü öğesini günceller
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
@@ -47,6 +49,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Menü linkine tıklandığında ilgili bölüme yumuşak şekilde kaydırır
   const handleNavClick = (e, href) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
@@ -63,17 +66,17 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 bg-black/85 backdrop-blur-md">
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Sol: Monokrom Daire Monogram */}
+        {/* Sol: Daire monogram logo */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
           aria-label="Anasayfaya dön"
-          className="w-10 h-10 rounded-full bg-[#1a1a1a] border border-white/15 flex items-center justify-center text-white text-xs font-bold tracking-wider hover:border-white/40 transition-colors"
+          className="w-11 h-11 rounded-full bg-[#1a1a1a] border border-white/15 flex items-center justify-center text-white text-sm font-bold tracking-wider hover:border-white/40 transition-colors"
         >
-          fy
+          FY
         </a>
 
-        {/* Orta: Pill Navigasyon */}
+        {/* Orta: Masaüstü hap (pill) navigasyon çubuğu */}
         <nav className="hidden md:flex items-center gap-7 px-7 py-2.5 rounded-full bg-[#0f0f0f] border border-white/10">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.replace('#', '');
@@ -82,11 +85,10 @@ const Navbar = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`relative py-0.5 text-xs transition-colors duration-200 ${
-                  isActive
+                className={`relative py-0.5 text-sm transition-colors duration-200 ${isActive
                     ? 'text-white font-semibold'
                     : 'text-zinc-400 hover:text-white font-normal'
-                }`}
+                  }`}
               >
                 {link.name}
                 {isActive && (
@@ -97,22 +99,21 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* Sağ: İletişim Butonu */}
+        {/* Sağ: İletişim çağrı butonu */}
         <div className="hidden md:flex items-center">
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
-            className={`px-4 py-2 rounded-lg text-xs font-medium border transition-all duration-200 ${
-              activeSection === 'contact'
+            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-all duration-200 ${activeSection === 'contact'
                 ? 'bg-white text-black border-white'
                 : 'bg-[#121212] text-zinc-200 border-white/15 hover:bg-white hover:text-black hover:border-white'
-            }`}
+              }`}
           >
             İletişime Geç
           </a>
         </div>
 
-        {/* Mobil Menü Butonu */}
+        {/* Mobil: Menü aç/kapat butonu */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden text-zinc-300 hover:text-white p-2 focus:outline-none transition-colors"
@@ -122,7 +123,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobil Açılır Menü */}
+      {/* Mobil açılır menü listesi */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-[#0a0a0a] border-b border-white/10 px-6 py-4 space-y-1">
           {navLinks.map((link) => {
@@ -132,11 +133,10 @@ const Navbar = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`block text-sm py-2.5 px-3 rounded-lg transition-colors ${
-                  isActive
+                className={`block text-sm py-2.5 px-3 rounded-lg transition-colors ${isActive
                     ? 'text-white font-semibold bg-white/10'
                     : 'text-zinc-400 hover:text-white'
-                }`}
+                  }`}
               >
                 {link.name}
               </a>
@@ -149,3 +149,11 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+/*
+  KOD ÖZETİ (Navbar.jsx):
+  - `sticky top-0 z-50` sınıfları sayesinde sayfa aşağı kaydırılsa bile üstte sabit kalır ve `backdrop-blur-md` ile arkasındaki içeriği bulanıklaştırır.
+  - `activeSection` state'i kullanıcının o an hangi bölümde olduğunu tutar; `isMobileMenuOpen` ise mobildeki hamburger menünün açık/kapalı durumunu yönetir.
+  - `useEffect` içindeki `handleScroll` fonksiyonu (scroll spy), `window.scrollY` ve bölümlerin `getBoundingClientRect()` konumlarına bakarak aktif menü öğesinin altındaki beyaz çizgiyi otomatik günceller.
+  - `handleNavClick` varsayılan `#` sıçramasını `e.preventDefault()` ile durdurup `scrollIntoView({ behavior: 'smooth' })` ile yumuşak geçiş yapar ve mobilde menüyü otomatik kapatır.
+*/

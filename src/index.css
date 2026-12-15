@@ -2,11 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Sayfa içi bağlantılarda yumuşak kaydırma ve varsayılan siyah zemin */
 html {
   scroll-behavior: smooth;
   background-color: #000000;
 }
 
+/* Tarayıcı kaydırma çubuğunun monokrom özelleştirmesi */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -23,3 +25,10 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
+
+/*
+  KOD ÖZETİ (index.css):
+  - `@tailwind base/components/utilities` direktifleri ile Tailwind CSS'in tarayıcı sıfırlama stillerini ve yardımcı sınıflarını projeye yükler.
+  - `html` seçicisindeki `scroll-behavior: smooth` sayfa içi `#` bağlantılarında akıcı kaydırma sağlar; `background-color: #000000` ise sayfa yüklenirken beyaz parlama (flash) olmasını önler.
+  - `::-webkit-scrollbar*` kuralları Chrome, Edge ve Safari'de sağdaki kaydırma çubuğunu ince ve siyah-beyaz temayla uyumlu hale getirir.
+*/

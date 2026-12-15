@@ -97,10 +97,10 @@ const Contact = () => {
     <section id="contact" className="bg-transparent py-16 md:py-20">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
             İletişim
           </h2>
-          <p className="text-xs text-zinc-400">
+          <p className="text-sm text-zinc-400">
             Projeler, staj fırsatları veya tanışmak için doğrudan ulaşabilirsiniz
           </p>
         </div>
@@ -109,10 +109,10 @@ const Contact = () => {
           {/* Sol: İletişim Bilgileri */}
           <div className="lg:col-span-5 bg-[#0d0d0d] border border-white/10 rounded-xl p-6 space-y-4">
             <div>
-              <h3 className="text-base font-semibold text-white mb-1.5">
+              <h3 className="text-lg font-semibold text-white mb-1.5">
                 Bağlantı Kanalları
               </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
+              <p className="text-sm text-zinc-400 leading-relaxed">
                 E-posta veya GitHub üzerinden mesajlarınıza en kısa sürede dönüş
                 yapıyorum.
               </p>
@@ -122,12 +122,12 @@ const Contact = () => {
               <div className="flex items-center gap-3 min-w-0">
                 <Mail size={16} className="text-zinc-300 shrink-0" />
                 <div className="min-w-0">
-                  <span className="block text-[10px] uppercase tracking-wider text-zinc-500">
+                  <span className="block text-[11px] uppercase tracking-wider text-zinc-500">
                     E-posta
                   </span>
                   <a
                     href="mailto:yazgulufurkan6@gmail.com"
-                    className="text-xs text-zinc-200 hover:text-white transition-colors truncate block"
+                    className="text-sm text-zinc-200 hover:text-white transition-colors truncate block"
                   >
                     yazgulufurkan6@gmail.com
                   </a>
@@ -137,7 +137,7 @@ const Contact = () => {
                 onClick={handleCopyEmail}
                 type="button"
                 aria-label="E-posta adresini kopyala"
-                className="px-2.5 py-1.5 rounded-md bg-[#1f1f1f] hover:bg-white hover:text-black text-zinc-300 border border-white/10 text-[11px] flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-md bg-[#1f1f1f] hover:bg-white hover:text-black text-zinc-300 border border-white/10 text-xs flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
               >
                 {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
                 <span>{copiedEmail ? 'Kopyalandı' : 'Kopyala'}</span>
@@ -147,10 +147,10 @@ const Contact = () => {
             <div className="p-3.5 rounded-lg bg-[#141414] border border-white/[0.06] flex items-center gap-3">
               <MapPin size={16} className="text-zinc-300 shrink-0" />
               <div>
-                <span className="block text-[10px] uppercase tracking-wider text-zinc-500">
+                <span className="block text-[11px] uppercase tracking-wider text-zinc-500">
                   Konum
                 </span>
-                <span className="text-xs text-zinc-200">
+                <span className="text-sm text-zinc-200">
                   Sivas / İstanbul, Türkiye
                 </span>
               </div>
@@ -193,7 +193,7 @@ const Contact = () => {
                 <h3 className="text-lg font-semibold text-white mb-1.5">
                   Mesajınız İletildi
                 </h3>
-                <p className="text-xs text-zinc-400 max-w-sm mb-6">
+                <p className="text-sm text-zinc-400 max-w-sm mb-6">
                   İletişime geçtiğiniz için teşekkür ederim. En kısa sürede
                   dönüş yapacağım.
                 </p>
@@ -203,7 +203,7 @@ const Contact = () => {
                     setErrorMessage('');
                   }}
                   type="button"
-                  className="px-4 py-2 rounded-lg bg-[#1a1a1a] hover:bg-white hover:text-black text-xs text-white border border-white/15 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#1a1a1a] hover:bg-white hover:text-black text-sm text-white border border-white/15 transition-colors cursor-pointer"
                 >
                   Yeni Mesaj Gönder
                 </button>
@@ -211,7 +211,7 @@ const Contact = () => {
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 {errorMessage && (
-                  <div className="p-3 rounded-lg bg-[#181818] border border-white/20 text-zinc-200 text-xs">
+                  <div className="p-3 rounded-lg bg-[#181818] border border-white/20 text-zinc-200 text-sm">
                     {errorMessage}
                   </div>
                 )}
@@ -220,7 +220,7 @@ const Contact = () => {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-[11px] text-zinc-400 mb-1.5"
+                      className="block text-xs text-zinc-400 mb-1.5"
                     >
                       Adınız & Soyadınız
                     </label>
@@ -231,14 +231,14 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Ahmet Yılmaz"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#141414] border border-white/10 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#141414] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
                       required
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-[11px] text-zinc-400 mb-1.5"
+                      className="block text-xs text-zinc-400 mb-1.5"
                     >
                       E-posta Adresiniz
                     </label>
@@ -249,14 +249,14 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="ahmet@ornek.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#141414] border border-white/10 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#141414] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/40 transition-colors"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <span className="block text-[11px] text-zinc-400 mb-1.5">
+                  <span className="block text-xs text-zinc-400 mb-1.5">
                     Konu
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -269,7 +269,7 @@ const Contact = () => {
                           onClick={() =>
                             setFormData((prev) => ({ ...prev, subject: sub }))
                           }
-                          className={`px-3 py-1.5 rounded-md text-[11px] transition-colors cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer ${
                             isSelected
                               ? 'bg-white text-black font-medium'
                               : 'bg-[#141414] text-zinc-400 border border-white/10 hover:text-white'
@@ -285,7 +285,7 @@ const Contact = () => {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-[11px] text-zinc-400 mb-1.5"
+                    className="block text-xs text-zinc-400 mb-1.5"
                   >
                     Mesajınız
                   </label>
@@ -296,7 +296,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleInputChange}
                     placeholder="Mesajınızı buraya yazabilirsiniz..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#141414] border border-white/10 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-white/40 transition-colors resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#141414] border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white/40 transition-colors resize-none"
                     required
                   />
                 </div>
@@ -305,7 +305,7 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+                    className="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-sm font-semibold flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <span>{isSubmitting ? 'Gönderiliyor...' : 'Mesajı Gönder'}</span>
                     <Send size={14} />
@@ -321,3 +321,12 @@ const Contact = () => {
 };
 
 export default Contact;
+
+/*
+  KOD ÖZETİ (Contact.jsx):
+  - `#contact` bölümüdür; sol sütunda e-posta/konum/sosyal bağlantıları, sağ sütunda ise kontrollü iletişim formunu barındırır.
+  - `formData` state'i (`name`, `email`, `subject`, `message`) tüm form alanlarını tek bir nesnede yönetir; `handleInputChange` her yazışta ilgili alanı günceller ve eski hata mesajını temizler.
+  - `handleCopyEmail` modern tarayıcıların `navigator.clipboard.writeText` API'sini kullanarak e-posta adresini panoya kopyalar ve 2.5 saniyeliğine "Kopyalandı" bilgisini gösterir.
+  - `handleSubmit` önce boş alan ve Regex e-posta format kontrolü yapar; doğrulama geçerse `.env` dosyasındaki `VITE_EMAILJS_*` anahtarlarıyla `emailjs.send` üzerinden arka uç (backend) sunucusuna ihtiyaç duymadan e-posta gönderir.
+  - `isSubmitting` gönderim sırasında çift tıklamayı engeller, `isSubmitted` ise başarılı gönderim sonrası teşekkür ekranını gösterir.
+*/

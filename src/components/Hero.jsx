@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail } from 'lucide-react';
 
+// GitHub ve LinkedIn vektörel ikon bileşenleri
 const GithubIcon = () => (
   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
     <path
@@ -21,13 +22,13 @@ const Hero = () => {
   return (
     <section id="home" className="bg-transparent pt-20 pb-24 md:pt-28 md:pb-32">
       <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
-        {/* Sol: İsim, Kısa Tanıtım ve Bağlantılar */}
+        {/* Sol sütun: İsim, kısa tanıtım metni, GitHub butonu ve sosyal ikonlar */}
         <div className="md:col-span-6">
-          <p className="text-lg sm:text-xl font-semibold text-white mb-4">
+          <p className="text-xl sm:text-2xl font-semibold text-white mb-4">
             Furkan Yazgülü
           </p>
 
-          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md mb-7">
+          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md mb-7">
             Sivas Cumhuriyet Üniversitesi Bilişim Sistemleri ve Teknolojileri
             bölümünde öğrenciyim. Kullanıcıya görünen arayüzden sunucu ve
             veritabanı katmanına kadar uçtan uca ürün geliştirmeyi hedefliyorum.
@@ -38,7 +39,7 @@ const Hero = () => {
               href="https://github.com/FurkanYazgulu"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-5 py-2.5 rounded-md bg-[#52525b]/70 hover:bg-[#52525b] text-white text-xs font-medium border border-white/10 transition-colors"
+              className="inline-block px-5 py-2.5 rounded-md bg-[#52525b]/70 hover:bg-[#52525b] text-white text-sm font-medium border border-white/10 transition-colors"
             >
               GitHub Profilim
             </a>
@@ -73,11 +74,13 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Sağ (Eski Fotoğraf Alanı): Full Stack Developer Adayı */}
+        {/* Sağ sütun: Ana unvan başlığı */}
         <div className="md:col-span-6 flex md:justify-end">
           <div className="md:text-right">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.1]">
-              Full Stack Developer
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1]">
+              Full Stack
+              <br />
+              Developer
             </h1>
             <div className="mt-4 h-[1px] w-24 bg-white/30 md:ml-auto" />
           </div>
@@ -88,3 +91,11 @@ const Hero = () => {
 };
 
 export default Hero;
+
+/*
+  KOD ÖZETİ (Hero.jsx):
+  - Sayfanın ilk görünen karşılama (`#home`) bölümüdür; arka planı `bg-transparent` olduğu için arkasındaki kara delik animasyonu görünür kalır.
+  - Masaüstünde 12 sütunlu grid (`md:grid-cols-12`) ile ikiye bölünür; mobilde tek sütun olarak alt alta dizilir.
+  - Sol 6 sütunda (`md:col-span-6`) ad-soyad, üniversite/hedef tanıtımı, `GitHub Profilim` bağlantısı ve özel SVG ikonlardan (`GithubIcon`, `LinkedinIcon`, `Mail`) oluşan sosyal medya satırı bulunur.
+  - Sağ 6 sütunda ise büyük tipografiyle `Full Stack Developer Adayı` ana başlığı ve altında ince ayırıcı çizgi yer alır.
+*/

@@ -8,7 +8,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-black/80 backdrop-blur-md border-t border-white/10 py-8 text-zinc-400">
-      <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
         <p>© {new Date().getFullYear()} Furkan Yazgülü</p>
 
         <div className="flex items-center gap-4">
@@ -42,3 +42,9 @@ const Footer = () => {
 };
 
 export default Footer;
+
+/*
+  KOD ÖZETİ (Footer.jsx):
+  - Sayfanın en altındaki `<footer>` alanıdır; `new Date().getFullYear()` ile telif yılını her yıl otomatik günceller.
+  - Sağ taraftaki buton `window.scrollTo({ top: 0, behavior: 'smooth' })` çağrısı ile kullanıcıyı sayfanın en tepesine yumuşak bir şekilde çıkarır.
+*/

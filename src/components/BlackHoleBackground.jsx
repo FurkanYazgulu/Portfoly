@@ -9,17 +9,26 @@ const BlackHoleBackground = () => {
     const ctx = canvas.getContext('2d');
 
     let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const updateCanvasSize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    updateCanvasSize();
 
     const mouse = { x: -9999, y: -9999, active: false };
-    const repelRadius = 115;
-    const maxShift = 18;
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
+    const repelRadius = 120;
+    const maxShift = 20;
 
     const handleMouseMove = (e) => {
       mouse.x = e.clientX;
@@ -31,51 +40,46 @@ const BlackHoleBackground = () => {
       mouse.active = false;
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', updateCanvasSize);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    // Yörünge parçacıkları (siyah-beyaz toplanma diski)
-    const particleCount = 260;
+    // Yörünge parçacıkları (net siyah-beyaz toplanma diski)
+    const particleCount = 300;
     const particles = Array.from({ length: particleCount }, (_, i) => {
-      const isInner = i < 160;
+      const isInner = i < 180;
       const radius = isInner
-        ? 95 + Math.random() * 190
-        : 220 + Math.random() * 340;
+        ? 150 + Math.random() * 260
+        : 290 + Math.random() * 420;
       return {
         angle: Math.random() * Math.PI * 2,
         radius,
-        speed: (isInner ? 0.0022 : 0.0007) * (180 / radius),
-        size: isInner ? 0.9 + Math.random() * 1.5 : 0.6 + Math.random() * 1.2,
-        alpha: isInner ? 0.25 + Math.random() * 0.5 : 0.12 + Math.random() * 0.3,
+        speed: (isInner ? 0.0022 : 0.00075) * (240 / radius),
+        size: isInner ? 1.0 + Math.random() * 1.4 : 0.75 + Math.random() * 1.1,
+        alpha: isInner ? 0.45 + Math.random() * 0.45 : 0.25 + Math.random() * 0.35,
         tilt: 0.34,
       };
     });
 
-    // Genel ekran geneli nokta yıldızlar
-    const bgStars = Array.from({ length: 140 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      size: 0.9 + Math.random() * 1.4,
-      alpha: 0.4 + Math.random() * 0.5,
-      twinkleSpeed: 0.01 + Math.random() * 0.02,
-      phase: Math.random() * Math.PI * 2,
-      ox: 0,
-      oy: 0,
-    }));
-
-    // Kara deliğin etrafında yoğunlaşan belirgin nokta yıldızlar
-    const haloStars = Array.from({ length: 120 }, () => ({
-      angle: Math.random() * Math.PI * 2,
-      distFactor: 1.35 + Math.pow(Math.random(), 0.75) * 4.2,
-      size: 1.0 + Math.random() * 1.6,
-      alpha: 0.55 + Math.random() * 0.45,
-      twinkleSpeed: 0.012 + Math.random() * 0.025,
-      phase: Math.random() * Math.PI * 2,
-      drift: (Math.random() - 0.5) * 0.00025,
-      ox: 0,
-      oy: 0,
-    }));
+    // Tüm ekrana (köşeler ve kenarlar dahil) eşit dağılımlı yıldız ızgarası (24x24 = 576 yıldız)
+    const gridSize = 24;
+    const uniformStars = [];
+    for (let row = 0; row < gridSize; row++) {
+      for (let col = 0; col < gridSize; col++) {
+        const nx = (col + 0.15 + Math.random() * 0.7) / gridSize - 0.5;
+        const ny = (row + 0.15 + Math.random() * 0.7) / gridSize - 0.5;
+        uniformStars.push({
+          nx,
+          ny,
+          size: 0.9 + Math.random() * 1.4,
+          alpha: 0.7 + Math.random() * 0.3,
+          twinkleSpeed: 0.01 + Math.random() * 0.022,
+          phase: Math.random() * Math.PI * 2,
+          ox: 0,
+          oy: 0,
+        });
+      }
+    }
 
     const applyMouseShift = (star, baseX, baseY) => {
       let targetOx = 0;
@@ -99,87 +103,79 @@ const BlackHoleBackground = () => {
       return { x: baseX + star.ox, y: baseY + star.oy };
     };
 
+    const drawStar = (x, y, size, alpha) => {
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
     let time = 0;
+    let fieldAngle = 0;
 
     const render = () => {
       time += 1;
+      fieldAngle += 0.00018;
       ctx.clearRect(0, 0, width, height);
 
-      // Kara delik merkezi
       const cx = width >= 768 ? width * 0.58 : width * 0.5;
       const cy = height * 0.44;
-      const horizonRadius = Math.min(width, height) * 0.105;
+      const horizonRadius = Math.min(width, height) * 0.16;
 
-      // Ekran geneli nokta yıldızlar (olay ufkunun içi hariç)
-      for (const star of bgStars) {
-        const baseX = star.x * width;
-        const baseY = star.y * height;
-        const dxCenter = baseX - cx;
-        const dyCenter = baseY - cy;
-        if (dxCenter * dxCenter + dyCenter * dyCenter < horizonRadius * horizonRadius * 1.15) {
+      const span = Math.hypot(width, height) * 1.45;
+      const cosA = Math.cos(fieldAngle);
+      const sinA = Math.sin(fieldAngle);
+
+      for (const star of uniformStars) {
+        const lx = star.nx * span;
+        const ly = star.ny * span;
+        const rx = lx * cosA - ly * sinA;
+        const ry = lx * sinA + ly * cosA;
+
+        const baseX = cx + rx;
+        const baseY = cy + ry;
+
+        if (baseX < -20 || baseX > width + 20 || baseY < -20 || baseY > height + 20) {
+          continue;
+        }
+
+        if (rx * rx + ry * ry < horizonRadius * horizonRadius * 1.06) {
           continue;
         }
 
         const pos = applyMouseShift(star, baseX, baseY);
-        const flicker = 0.7 + 0.3 * Math.sin(time * star.twinkleSpeed + star.phase);
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha * flicker})`;
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, star.size, 0, Math.PI * 2);
-        ctx.fill();
+        const flicker = 0.8 + 0.2 * Math.sin(time * star.twinkleSpeed + star.phase);
+        drawStar(pos.x, pos.y, star.size, star.alpha * flicker);
       }
 
-      // Kara deliğin etrafındaki belirgin nokta yıldızlar
-      for (const star of haloStars) {
-        star.angle += star.drift;
-        const r = horizonRadius * star.distFactor;
-        const baseX = cx + Math.cos(star.angle) * r * 1.35;
-        const baseY = cy + Math.sin(star.angle) * r * 0.95;
-        const pos = applyMouseShift(star, baseX, baseY);
-
-        const flicker = 0.72 + 0.28 * Math.sin(time * star.twinkleSpeed + star.phase);
-        const alpha = star.alpha * flicker;
-
-        if (star.size > 1.7) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.22})`;
-          ctx.beginPath();
-          ctx.arc(pos.x, pos.y, star.size * 2.1, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, star.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Dış kütleçekimsel mercek halosu (monokrom)
+      // Dış kütleçekimsel mercek halosu (daha keskin ve kontrollü)
       const outerGlow = ctx.createRadialGradient(
         cx,
         cy,
-        horizonRadius * 0.9,
+        horizonRadius * 0.96,
         cx,
         cy,
-        horizonRadius * 4.2
+        horizonRadius * 3.6
       );
-      outerGlow.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-      outerGlow.addColorStop(0.22, 'rgba(212, 212, 216, 0.08)');
-      outerGlow.addColorStop(0.55, 'rgba(113, 113, 122, 0.03)');
+      outerGlow.addColorStop(0, 'rgba(255, 255, 255, 0.26)');
+      outerGlow.addColorStop(0.2, 'rgba(228, 228, 231, 0.12)');
+      outerGlow.addColorStop(0.5, 'rgba(161, 161, 170, 0.04)');
       outerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
       ctx.fillStyle = outerGlow;
       ctx.beginPath();
-      ctx.arc(cx, cy, horizonRadius * 4.2, 0, Math.PI * 2);
+      ctx.arc(cx, cy, horizonRadius * 3.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Üstten ve alttan bükülen ışık halkası (gravitational lensing)
+      // Üstten ve alttan bükülen net ışık halkaları
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-0.18);
 
       for (let ring = 0; ring < 3; ring++) {
-        const r = horizonRadius * (1.16 + ring * 0.22);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.16 - ring * 0.04})`;
-        ctx.lineWidth = 1.25 - ring * 0.25;
+        const r = horizonRadius * (1.14 + ring * 0.2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.32 - ring * 0.07})`;
+        ctx.lineWidth = 1.5 - ring * 0.25;
         ctx.beginPath();
         ctx.ellipse(0, 0, r * 1.45, r * 0.42, 0, 0, Math.PI * 2);
         ctx.stroke();
@@ -192,31 +188,24 @@ const BlackHoleBackground = () => {
         const y = Math.sin(p.angle) * p.radius * p.tilt;
 
         if (y < 0) {
-          ctx.fillStyle = `rgba(244, 244, 245, ${p.alpha * 0.8})`;
+          ctx.fillStyle = `rgba(244, 244, 245, ${p.alpha * 0.9})`;
           ctx.beginPath();
           ctx.arc(x, y, p.size, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Olay ufku (Event Horizon) — saf siyah çekirdek + ince foton halkası
-      const coreGrad = ctx.createRadialGradient(
-        0,
-        0,
-        horizonRadius * 0.72,
-        0,
-        0,
-        horizonRadius * 1.15
-      );
-      coreGrad.addColorStop(0, 'rgba(0, 0, 0, 1)');
-      coreGrad.addColorStop(0.84, 'rgba(0, 0, 0, 1)');
-      coreGrad.addColorStop(0.95, 'rgba(255, 255, 255, 0.4)');
-      coreGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-      ctx.fillStyle = coreGrad;
+      // Olay ufku (Event Horizon) — keskin saf siyah çekirdek + net foton halkası
+      ctx.fillStyle = '#000000';
       ctx.beginPath();
-      ctx.arc(0, 0, horizonRadius * 1.15, 0, Math.PI * 2);
+      ctx.arc(0, 0, horizonRadius, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, horizonRadius, 0, Math.PI * 2);
+      ctx.stroke();
 
       // Toplanma diski parçacıkları (ön yarı)
       for (const p of particles) {
@@ -226,7 +215,7 @@ const BlackHoleBackground = () => {
         if (y >= 0) {
           ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
           ctx.beginPath();
-          ctx.arc(x, y, p.size * 1.1, 0, Math.PI * 2);
+          ctx.arc(x, y, p.size * 1.05, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -239,7 +228,7 @@ const BlackHoleBackground = () => {
     render();
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', updateCanvasSize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
@@ -248,10 +237,18 @@ const BlackHoleBackground = () => {
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-black">
-      <canvas ref={canvasRef} className="w-full h-full opacity-95" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/25 to-black/70" />
+      <canvas ref={canvasRef} className="w-full h-full" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/45" />
     </div>
   );
 };
 
 export default BlackHoleBackground;
+
+/*
+  KOD ÖZETİ (BlackHoleBackground.jsx):
+  - `window.devicePixelRatio` desteğiyle Canvas'ı yüksek DPI ekranlarda keskin (HiDPI) çözer; bulanıklığı ortadan kaldırır.
+  - `uniformStars` (20x20 katmanlı ızgara) yıldızları merkezden köşelere ve kenarlara kadar eşit yoğunlukta dağıtır; her karede `fieldAngle` ile kara delikle aynı yönde yavaşça döner.
+  - `applyMouseShift` fonksiyonu, imleç `repelRadius` (120px) içine girdiğinde yıldızlara ters yönde hedef kayma (`maxShift = 20px`) verir ve `lerp` ile yumuşak geçiş sağlar.
+  - Kara delik çekirdeği keskin `#000000` daire ve `1.8px` beyaz foton halkasıyla netleştirilmiştir.
+*/
