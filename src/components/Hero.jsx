@@ -82,7 +82,6 @@ const Hero = () => {
               <br />
               Developer
             </h1>
-            <div className="mt-4 h-[1px] w-24 bg-white/30 md:ml-auto" />
           </div>
         </div>
       </div>

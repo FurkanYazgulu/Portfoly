@@ -1,89 +1,92 @@
 <div align="center">
 
-# 🚀 Furkan Yazgülü — Portfolio Website
+# Furkan Yazgülü — Kişisel Portfolyo
 
-**Full Stack Developer & UI/UX Designer**
+**Full Stack Developer Adayı**
 
-Modern, dinamik, yüksek performanslı ve çift tema (Dark/Light) destekli kişisel portfolyo web uygulaması.
+Siyah-beyaz monokrom tasarıma, animasyonlu kara delik ve etkileşimli yıldız arka planına sahip kişisel portfolyo web uygulaması.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![EmailJS](https://img.shields.io/badge/EmailJS-Integrated-FF6C37?style=for-the-badge&logo=mailgun&logoColor=white)](https://www.emailjs.com/)
-[![License](https://img.shields.io/badge/License-MIT-red.svg?style=for-the-badge)](#-lisans)
+[![License](https://img.shields.io/badge/License-MIT-white.svg?style=for-the-badge)](#-lisans)
 
 [Özellikler](#-öne-çıkan-özellikler) • [Teknolojiler](#%EF%B8%8F-kullanılan-teknolojiler) • [Proje Yapısı](#-proje-dizin-yapısı) • [Kurulum](#-kurulum-ve-çalıştırma) • [İletişim](#-geliştirici--iletişim)
 
----
-
 </div>
+
+---
 
 ## 📌 Proje Hakkında
 
-Bu proje, modern web geliştirme standartlarına uygun olarak tasarlanmış, **Furkan Yazgülü**'nün kişisel projelerini, uzmanlık alanlarını ve hizmetlerini sergileyen interaktif bir portfolyo web sitesidir.
+Bu proje, **Furkan Yazgülü**'nün eğitim geçmişini, teknik odak alanlarını, geliştirme yaklaşımını ve iletişim kanallarını sade ve tutarlı bir arayüzle sunan kişisel portfolyo web sitesidir.
 
-Ön yüz mimarisinde **React 19** ve **Tailwind CSS** kullanılmış; şık cam efekti (glassmorphism), neon kırmızı aksanlar, detay modalları ve **EmailJS** entegrasyonlu çalışan iletişim formu ile zenginleştirilmiştir.
+Ön yüz mimarisinde **React 19**, **Vite 8** ve **Tailwind CSS** kullanılmıştır. Saf siyah (`#000000`) zemin üzerinde yüksek kontrastlı monokrom kartlar, özel **FY** faviconu, **HTML5 Canvas** tabanlı animasyonlu kara delik/yıldız arka planı ve **EmailJS** entegrasyonlu iletişim formu içerir.
 
 ---
 
 ## ✨ Öne Çıkan Özellikler
 
-- 🌓 **Karanlık / Aydınlık Tema (Dark & Light Mode)**: `ThemeContext` ile tarayıcı hafızasında saklanan (LocalStorage) ve yumuşak geçişli çift tema desteği.
-- 🎯 **Dinamik Hero Alanı**: Dikkat çekici fütüristik degrade tipografi, degrade arka plan katmanı ve hızlı aksiyon (CTA) butonları.
-- 👤 **Detaylı Hakkımda Bölümü**: Kişisel bilgiler, eğitim durumu, deneyim istatistikleri ve teknoloji yetkinlik rozetleri.
-- 🛠️ **Etkileşimli Hizmetler (Services)**: Web Tasarım, Yazılım Geliştirme ve Kullanıcı Arayüzü alanlarını tanıtan, sayfa içi kaydırmayı kilitleyen (scroll-lock) detay modalları.
-- 📬 **Çalışan İletişim Formu (EmailJS)**: Harici bir sunucu (backend) kurulumuna ihtiyaç duymadan doğrudan tarayıcı üzerinden çalışan e-posta iletimi, alan doğrulama (validation) ve geri bildirim mesajları.
-- 📋 **Tek Tıkla Pano Kopyalama (Clipboard API)**: E-posta adresini kopyalama butonu ve animasyonlu durum bildirimi.
-- 🧭 **Akıllı Navigasyon (ScrollSpy & Smooth Scroll)**: Sayfa kaydırıldıkça ilgili menü elemanını otomatik vurgulayan akıllı Navbar ve mobil hamburger menü.
-- 📱 **Tam Responsive Tasarım**: Mobil, tablet ve geniş ekran cihazlarda pürüzsüz görüntüleme deneyimi.
+- **Animasyonlu Kara Delik & Yıldız Arka Planı (`BlackHoleBackground.jsx`)**:
+  - `window.devicePixelRatio` desteğiyle yüksek DPI ekranlarda keskin (HiDPI) 60fps Canvas çizimi.
+  - Saf siyah olay ufku, beyaz foton halkası, kütleçekimsel mercek halkaları ve dönen toplanma diski.
+  - Tüm ekrana (`24x24` katmanlı ızgara) eşit dağılmış, kara delikle aynı yönde yavaşça dönen 576 nokta yıldız.
+  - Fare imleci yıldızlara yaklaştığında yıldızların yumuşakça (`lerp`) ters yöne kaydığı etkileşimli animasyon.
+- **Monokrom Hero Alanı (`Hero.jsx`)**: Sol sütunda geliştirici tanıtımı, GitHub profil butonu ve sosyal bağlantılar; sağ sütunda **Full Stack Developer Adayı** başlığı.
+- **Hizmetler & Odak Alanları (`Services.jsx`)**: *Frontend Temelleri*, *Modern Arayüz & React* ve *Backend & Veri Katmanı* alanlarını tanıtan 3 sütunlu kart yapısı.
+- **Hakkımda & Yaklaşımım (`About.jsx`)**: Sivas Cumhuriyet Üniversitesi Bilişim Sistemleri ve Teknolojileri eğitimi, üreterek öğrenme yaklaşımını özetleyen 3 numaralı kart (`01`–`03`) ve GitHub bağlantısı.
+- **Geliştirme Sürecim (`Skills.jsx`)**: Planlama & Mimari, Versiyonlama & Açık Kod, Bilinçli İnceleme & Pratik ve Yayına Alma & Süreklilik adımlarını gösteren 4 aşamalı süreç kartları.
+- **Çalışan İletişim Formu (`Contact.jsx`)**: EmailJS ile arka uç (backend) sunucusu gerektirmeden e-posta gönderimi, alan doğrulama, hızlı konu seçimi ve `Clipboard API` ile tek tıkla e-posta kopyalama.
+- **Akıllı Navigasyon (`Navbar.jsx`)**: Sayfa kaydırma konumuna göre aktif bölümü vurgulayan ScrollSpy, yumuşak kaydırma (`smooth scroll`), `fy` monogramı ve mobil açılır menü.
 
 ---
 
 ## 🛠️ Kullanılan Teknolojiler
 
 ### Çekirdek & Ön Yüz (Frontend)
-- **React 19** — Bileşen tabanlı modern kullanıcı arayüzü mimarisi
-- **Vite 8** — Işık hızında HMR (Hot Module Replacement) ve optimize edilmiş derleme
-- **Tailwind CSS 3.4** — Utility-first CSS yaklaşımı ile özelleştirilmiş tasarım sistemi
-- **Lucide React** — Modern, hafif ve tutarlı SVG ikon kütüphanesi
+- **React 19** — Bileşen tabanlı kullanıcı arayüzü mimarisi
+- **Vite 8** — Hızlı geliştirme sunucusu (HMR) ve üretim derlemesi
+- **Tailwind CSS 3.4** — Monokrom tasarım sistemi ve duyarlı (responsive) düzen
+- **HTML5 Canvas API** — Kara delik, toplanma diski ve etkileşimli yıldız alanı animasyonu
+- **Lucide React** — Minimalist SVG ikonlar
 
 ### Entegrasyon & Araçlar
 - **EmailJS (`@emailjs/browser`)** — İletişim formundan doğrudan e-posta gönderimi
-- **Oxlint** — Yüksek performanslı JavaScript/React kod analizi (linter)
+- **Oxlint** — Hızlı JavaScript/React kod analizi
 
 ---
 
 ## 📁 Proje Dizin Yapısı
 
 ```bash
-Portfolyo/
-├── public/                 # Statik dosyalar ve favicon
+Portfolyö/
+├── public/
+│   ├── favicon.svg              # Siyah zemin üzerinde beyaz "FY" ikonu
+│   └── icons.svg
 ├── src/
-│   ├── assets/             # Görseller, arkaplanlar ve profil fotoğrafları
-│   ├── components/         # Modüler React bileşenleri
-│   │   ├── Navbar.jsx      # ScrollSpy, mobil menü ve tema değiştirici
-│   │   ├── Hero.jsx        # Karşılama alanı ve aksiyon butonları
-│   │   ├── About.jsx       # Biyografi, istatistikler ve yetenekler
-│   │   ├── Services.jsx    # Hizmet kartları ve detay modalları
-│   │   ├── Contact.jsx     # EmailJS destekli interaktif iletişim formu
-│   │   └── Footer.jsx      # Alt bilgi, sosyal linkler ve başa dön butonu
-│   ├── context/
-│   │   └── ThemeContext.jsx# Dark/Light mod state yönetimi
-│   ├── App.jsx             # Ana bileşen montajı
-│   ├── index.css           # Global stiller ve Tailwind direktifleri
-│   └── main.jsx            # React kök giriş noktası
-├── .env                    # EmailJS API ortam değişkenleri
-├── index.html              # HTML şablonu ve SEO meta etiketleri
-├── package.json            # Bağımlılıklar ve npm komutları
-├── tailwind.config.js      # Tailwind CSS konfigürasyonu
-└── vite.config.js          # Vite konfigürasyonu
+│   ├── components/
+│   │   ├── BlackHoleBackground.jsx  # HiDPI Canvas kara delik & dönen yıldız arka planı
+│   │   ├── Navbar.jsx               # Sabit üst menü, ScrollSpy ve mobil menü
+│   │   ├── Hero.jsx                 # Karşılama bölümü ve ana unvan
+│   │   ├── Services.jsx             # 3 sütunlu Hizmetler & Odak Alanları kartları
+│   │   ├── About.jsx                # Hakkımda ve 3 adımlı Yaklaşımım kartları
+│   │   ├── Skills.jsx               # 4 aşamalı Geliştirme Sürecim bölümü
+│   │   ├── Contact.jsx              # EmailJS iletişim formu ve pano kopyalama
+│   │   └── Footer.jsx               # Telif bilgisi, sosyal linkler ve başa dön butonu
+│   ├── App.jsx                      # Ana sayfa düzeni ve bölüm birleştirme
+│   ├── index.css                    # Tailwind direktifleri ve özel scrollbar stilleri
+│   └── main.jsx                     # React kök giriş noktası
+├── .env                             # EmailJS ortam değişkenleri
+├── index.html                       # HTML şablonu ve meta bilgileri
+├── package.json                     # Bağımlılıklar ve npm komutları
+├── tailwind.config.js               # Tailwind CSS yapılandırması
+└── vite.config.js                   # Vite yapılandırması
 ```
 
 ---
 
 ## 🚀 Kurulum ve Çalıştırma
-
-Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları takip edebilirsiniz:
 
 ### 1. Depoyu Klonlayın
 ```bash
@@ -106,13 +109,13 @@ VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 > [!NOTE]
-> İletişim formunun sorunsuz e-posta gönderebilmesi için [EmailJS](https://www.emailjs.com/) üzerinden bir hesap oluşturup kendi Service ID, Template ID ve Public Key bilgilerinizi tanımlayabilirsiniz.
+> İletişim formunun e-posta gönderebilmesi için [EmailJS](https://www.emailjs.com/) hesabınızdan aldığınız Service ID, Template ID ve Public Key değerlerini `.env` dosyasına eklemeniz gerekir.
 
 ### 4. Geliştirme Sunucusunu Başlatın
 ```bash
 npm run dev
 ```
-Tarayıcınızda `http://localhost:5173` adresine giderek projeyi görüntüleyebilirsiniz.
+Tarayıcınızda `http://localhost:5173` adresinden projeyi görüntüleyebilirsiniz.
 
 ### 5. Diğer Komutlar
 ```bash
@@ -130,7 +133,7 @@ npm run lint
 
 ## 👨‍💻 Geliştirici & İletişim
 
-**Furkan Yazgülü** — Full Stack Developer & UI/UX Designer
+**Furkan Yazgülü** — Full Stack Developer Adayı
 
 - **E-posta:** [yazgulufurkan6@gmail.com](mailto:yazgulufurkan6@gmail.com)
 - **GitHub:** [@FurkanYazgulu](https://github.com/FurkanYazgulu)
@@ -141,4 +144,4 @@ npm run lint
 
 ## 📄 Lisans
 
-Bu proje [MIT Lisansı](LICENSE) kapsamında lisanslanmıştır. Dilediğiniz gibi inceleyebilir, fork'layabilir ve geliştirebilirsiniz.
+Bu proje [MIT Lisansı](LICENSE) kapsamında lisanslanmıştır.
