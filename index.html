@@ -1,38 +1,25 @@
 <!doctype html>
-<!-- 
-  EĞİTİM NOTU: HTML Nedir?
-  -------------------------------------------------------------
-  HTML, bir web sayfasının "iskeletidir". Sayfadaki yazılar, resimler ve 
-  butonlar bu iskeletin üzerine oturur. 'lang="tr"' tarayıcıya ve Google'a 
-  bu sayfanın Türkçe olduğunu bildirir.
--->
 <html lang="tr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <!-- Sitenin sekmesinde görünecek küçük ikon (favicon) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    
-    <!-- Mobil cihazlarda sitenin ekrana tam sığmasını sağlayan çok önemli satır -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- SEO: Arama motorlarında ve sekme başlığında görünen başlık -->
-    <title>Furkan Yazgülü | Full Stack Developer Adayı</title>
-    <meta name="description" content="Furkan Yazgülü - Sivas Cumhuriyet Üniversitesi Bilişim Sistemleri ve Teknolojileri Öğrencisi & Full Stack Developer Adayı" />
+    <title>Furkan Yazgülü — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Furkan Yazgülü - Bilgi Sistemleri ve Teknolojileri öğrencisi. Modern, işlevsel ve kullanıcı odaklı web deneyimleri."
+    />
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
-  <body class="bg-black text-zinc-100 font-sans selection:bg-white selection:text-black antialiased overflow-x-hidden">
-    <!-- 
-      React'in tüm sihrini çalıştırdığı ve bileşenleri içine yerleştirdiği kök kutu (root).
-      React bu 'div'i bulup içine her şeyi otomatik çizer.
-    -->
+  <body class="bg-[#0a0a0a] text-white font-sans selection:bg-white selection:text-black antialiased overflow-x-hidden">
     <div id="root"></div>
-
-    <!-- React kodlarımızı başlatan giriş kapısı dosyası -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

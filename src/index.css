@@ -2,19 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Sayfa içi bağlantılarda yumuşak kaydırma ve varsayılan siyah zemin */
-html {
-  scroll-behavior: smooth;
-  background-color: #000000;
+:root {
+  color-scheme: only dark;
+  background-color: #0a0a0a;
 }
 
-/* Tarayıcı kaydırma çubuğunun monokrom özelleştirmesi */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    background-color: #0a0a0a;
+  }
+
+  body {
+    background: #0a0a0a;
+    color: #ffffff;
+  }
+
+  #root {
+    min-height: 100vh;
+    isolation: isolate;
+    background: #0a0a0a;
+  }
+
+  input:-webkit-autofill,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #111111 inset;
+    -webkit-text-fill-color: #a1a1aa;
+    caret-color: #ffffff;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes dust-orbit {
+  from {
+    transform: rotate(0deg) scale(1.35);
+  }
+  to {
+    transform: rotate(360deg) scale(1.35);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dust-orbit {
+  animation: dust-orbit 150s linear infinite;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -25,10 +94,3 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
-
-/*
-  KOD ÖZETİ (index.css):
-  - `@tailwind base/components/utilities` direktifleri ile Tailwind CSS'in tarayıcı sıfırlama stillerini ve yardımcı sınıflarını projeye yükler.
-  - `html` seçicisindeki `scroll-behavior: smooth` sayfa içi `#` bağlantılarında akıcı kaydırma sağlar; `background-color: #000000` ise sayfa yüklenirken beyaz parlama (flash) olmasını önler.
-  - `::-webkit-scrollbar*` kuralları Chrome, Edge ve Safari'de sağdaki kaydırma çubuğunu ince ve siyah-beyaz temayla uyumlu hale getirir.
-*/
