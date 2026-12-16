@@ -1,50 +1,41 @@
-import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { wrap } from './ui';
 
-const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+export default function Footer({ onNavigate }) {
+  const handleLink = (event, path) => {
+    event.preventDefault();
+    onNavigate(path);
   };
 
   return (
-    <footer className="bg-black/80 backdrop-blur-md border-t border-white/10 py-8 text-zinc-400">
-      <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-        <p>© {new Date().getFullYear()} Furkan Yazgülü</p>
-
-        <div className="flex items-center gap-4">
+    <footer className="relative z-10 border-t border-edge bg-surface print:hidden">
+      <div
+        className={`${wrap} flex min-h-24 flex-wrap items-center justify-between gap-4 py-4 text-sm text-muted`}
+      >
+        <p>© {new Date().getFullYear()} Furkan Yazgülü — Full Stack Developer</p>
+        <div className="flex flex-wrap items-center gap-5">
           <a
-            href="https://github.com/FurkanYazgulu"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
+            href="/hakkimda"
+            onClick={(e) => handleLink(e, '/hakkimda')}
+            className="hover:text-accent"
           >
-            GitHub
+            Hakkımda
           </a>
           <a
-            href="https://www.linkedin.com/in/furkan-yazg%C3%BCl%C3%BC-8b2281355/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
+            href="/surec"
+            onClick={(e) => handleLink(e, '/surec')}
+            className="hover:text-accent"
           >
-            LinkedIn
+            Süreç
           </a>
-          <button
-            onClick={scrollToTop}
-            aria-label="Yukarı çık"
-            className="p-2 rounded-lg bg-[#121212] border border-white/10 text-zinc-300 hover:bg-white hover:text-black transition-colors cursor-pointer"
+          <a
+            href="/"
+            onClick={(e) => handleLink(e, '/')}
+            className="hover:text-accent"
           >
-            <ArrowUp size={14} />
-          </button>
+            Ana Sayfa
+          </a>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
-
-/*
-  KOD ÖZETİ (Footer.jsx):
-  - Sayfanın en altındaki `<footer>` alanıdır; `new Date().getFullYear()` ile telif yılını her yıl otomatik günceller.
-  - Sağ taraftaki buton `window.scrollTo({ top: 0, behavior: 'smooth' })` çağrısı ile kullanıcıyı sayfanın en tepesine yumuşak bir şekilde çıkarır.
-*/
+}

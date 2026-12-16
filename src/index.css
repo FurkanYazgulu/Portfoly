@@ -78,6 +78,15 @@
   animation: dust-orbit 150s linear infinite;
 }
 
+@media print {
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }

@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-export const HORIZON = { x: 553, y: 326, radius: 181, width: 1120, height: 650 };
-export const DISK_ORBIT_MS = 46_000;
-
 const VERTEX_SHADER = `
   attribute vec2 a_pos;
   varying vec2 v_uv;
@@ -17,104 +14,90 @@ const FRAGMENT_SHADER = `
   varying vec2 v_uv;
   uniform float u_time;
 
-  // 3D hash ve gradient-benzeri yumuşak gürültü (cos/sin ile kusursuz dairesel akış)
-  float hash3(vec3 p) {
-    p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
-    p *= 17.0;
-    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+  float hash2(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
   }
 
-  float noise3(vec3 x) {
-    vec3 i = floor(x);
-    vec3 f = fract(x);
+  float noise2(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
     f = f * f * (3.0 - 2.0 * f);
-
-    return mix(
-      mix(
-        mix(hash3(i + vec3(0, 0, 0)), hash3(i + vec3(1, 0, 0)), f.x),
-        mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x),
-        f.y
-      ),
-      mix(
-        mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x),
-        mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x),
-        f.y
-      ),
-      f.z
-    );
+    float a = hash2(i);
+    float b = hash2(i + vec2(1.0, 0.0));
+    float c = hash2(i + vec2(0.0, 1.0));
+    float d = hash2(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
   }
 
-  float fbm(vec3 p) {
-    float v = 0.0;
-    float a = 0.5;
-    for (int i = 0; i < 4; i++) {
-      v += a * noise3(p);
-      p = p * 2.03 + vec3(13.1, 7.7, 5.3);
-      a *= 0.5;
-    }
-    return v;
+  float fbm2(vec2 p) {
+    return 0.65 * noise2(p) + 0.35 * noise2(p * 2.15 + vec2(7.3, 11.9));
   }
 
   void main() {
-    // HORIZON koordinatlarına hizalı piksel konumu (y yukarıdan aşağı çevrilir)
     vec2 px = vec2(v_uv.x * 1120.0, (1.0 - v_uv.y) * 650.0);
     vec2 center = vec2(553.0, 326.0);
     float R = 181.0;
 
     vec2 rel = px - center;
-
-    // -14 derece disk eğimi
-    float tilt = -0.244346;
+    // Satürn halkası eğimi (-16 derece)
+    float tilt = -0.279253;
     float ct = cos(tilt);
     float st = sin(tilt);
     vec2 p = vec2(rel.x * ct - rel.y * st, rel.x * st + rel.y * ct);
 
     float r = length(p) / R;
+    if (r > 3.6) {
+      gl_FragColor = vec4(0.0);
+      return;
+    }
 
-    // 1. KÜTLEÇEKİMSEL MERCEK HALKASI (Yuvarlağı içine alan lifli beyaz halka)
-    float theta = atan(p.y, p.x);
-    float haloOmega = 0.24;
-    float ha = theta - haloOmega * u_time;
-    vec3 haloCoord = vec3(cos(ha) * 2.2, sin(ha) * 2.2, r * 5.2);
-    float haloNoise = fbm(haloCoord);
-    float haloStreaks = fbm(vec3(cos(ha * 2.0) * 3.6, sin(ha * 2.0) * 3.6, r * 11.0));
+    // 1. ULTRA KESKİN & PARLAK FOTON KENARI
+    float rimGlow = exp(-pow((r - 1.005) * 60.0, 2.0)) * 0.95;
+    float subtleHalo = smoothstep(0.99, 1.015, r) * exp(-max(0.0, r - 1.015) * 8.0) * 0.30;
+    float sphereRim = rimGlow + subtleHalo;
 
-    float haloBand = smoothstep(0.96, 1.04, r) * exp(-max(0.0, r - 1.06) * 2.45);
-    float photonEdge = exp(-pow((r - 1.02) * 20.0, 2.0)) * 0.65;
-    float haloVal = haloBand * (0.45 + 0.95 * haloNoise * 0.65 + 0.85 * haloStreaks) + photonEdge;
-
-    // 2. EĞİMLİ TOPLANMA DİSKİ (Yuvarlağı çevreleyen geniş sağ-sol kanatlar ve ön geçiş)
-    vec2 d = vec2(p.x, p.y / 0.32);
+    // 2. SATÜRN BENZERİ YÜKSEK ÇÖZÜNÜRLÜKLÜ & PARLAK HALKALAR
+    vec2 d = vec2(p.x, p.y / 0.29);
     float rd = length(d) / R;
-    float diskOmega = 0.38 / pow(max(rd, 0.95), 1.35);
-    float da = atan(d.y, d.x) - diskOmega * u_time;
+    float da = atan(d.y, d.x) - (0.32 / pow(max(rd, 1.0), 1.35)) * u_time;
 
-    float cloudNoise = fbm(vec3(cos(da) * 2.0, sin(da) * 2.0, rd * 2.8));
-    float fineStreaks = fbm(vec3(cos(da * 2.0) * 4.5, sin(da * 2.0) * 4.5, rd * 8.5));
+    // Keskin kenarlı iç halka, ana halka, Cassini boşluğu ve dış halka
+    float innerRing = smoothstep(1.18, 1.20, rd) * smoothstep(1.61, 1.59, rd);
+    float mainRing = smoothstep(1.65, 1.67, rd) * smoothstep(2.25, 2.22, rd);
+    float outerRing = smoothstep(2.36, 2.38, rd) * smoothstep(2.90, 2.84, rd);
 
-    float diskRadial = smoothstep(0.96, 1.24, rd) * exp(-max(0.0, rd - 1.35) * 0.92);
-    // Olay ufku maskesi: arka yarı gizlenir, ön yarıdan ince plazma çizgileri geçer
-    float isFront = smoothstep(-20.0, 26.0, d.y);
-    float shadowMask = r < 1.0 ? mix(0.0, 0.36, isFront) : 1.0;
+    float ringBands = innerRing * 0.68 + mainRing * 1.25 + outerRing * 0.85;
 
-    float diskVal = diskRadial * shadowMask * (0.32 + 0.85 * cloudNoise + 0.72 * pow(fineStreaks, 1.35));
+    // İnce ve keskin eşmerkezli halka olukları + parlak dönen akış dokusu
+    float grooves =
+      0.58 +
+      0.26 * sin(rd * 78.0) +
+      0.16 * sin(rd * 148.0);
+    float flowTex = fbm2(vec2(cos(da * 2.0) * 5.0, rd * 22.0 + sin(da * 2.0) * 1.6));
+    float crispFlow = pow(clamp(flowTex, 0.0, 1.0), 1.25);
+    float ringDetail = ringBands * grooves * (0.55 + 0.85 * crispFlow);
 
-    // Doppler ışınımı (sol kanat da görünür kalacak şekilde dengeli parlaklık)
-    float doppler = clamp(0.76 + 0.24 * (p.x / (R * 2.2)), 0.52, 1.15);
+    // Ön yarı kürenin önünden keskin şekilde geçer, arka yarı kürenin arkasında gizlenir
+    float isFront = smoothstep(-6.0, 8.0, d.y);
+    float occlusion = r < 1.0 ? isFront : 1.0;
 
-    float total = (haloVal * 0.88 + diskVal * 1.08) * doppler;
+    // Küre kenarında ön halkanın net geçişi ve Doppler parlaklığı
+    float doppler = clamp(0.88 + 0.22 * (p.x / (R * 2.4)), 0.72, 1.18);
+    float total = (sphereRim * (1.0 - isFront * 0.30) + ringDetail * occlusion) * doppler;
 
-    // Kenar taşmalarını ve alt çizgiyi tamamen önleyen yumuşak kenar sönümlenmesi
+    // Küre içinde arka sızıntıyı keskin şekilde engelle
+    float innerClean = r < 0.995 ? isFront : 1.0;
+    total *= innerClean;
+
     float uvFade =
-      smoothstep(0.0, 0.06, v_uv.x) *
-      smoothstep(1.0, 0.94, v_uv.x) *
-      smoothstep(0.0, 0.08, v_uv.y) *
-      smoothstep(1.0, 0.92, v_uv.y);
-    float radialFade = smoothstep(3.6, 2.1, rd) * smoothstep(2.6, 1.35, r * 0.78);
-    total *= clamp(radialFade + haloBand, 0.0, 1.0) * uvFade;
+      smoothstep(0.0, 0.05, v_uv.x) *
+      smoothstep(1.0, 0.95, v_uv.x) *
+      smoothstep(0.0, 0.06, v_uv.y) *
+      smoothstep(1.0, 0.94, v_uv.y);
 
-    // Tamamen siyah-beyaz monokrom çıkış
-    float intensity = clamp(total * 0.98, 0.0, 1.0);
+    float intensity = clamp(total * uvFade * 1.12, 0.0, 1.0);
     gl_FragColor = vec4(vec3(intensity), intensity);
   }
 `;
@@ -177,7 +160,8 @@ export default function AccretionFlow() {
     function resize() {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // 1x ekranlarda bile keskin görünüm için en az 1.5x, en fazla 2.5x supersampling
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.5);
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);

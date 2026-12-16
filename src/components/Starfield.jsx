@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { DISK_ORBIT_MS, HORIZON } from './AccretionFlow';
+import { DISK_ORBIT_MS, HORIZON } from './spaceConfig';
 
 const TURN = Math.PI * 2;
 const ORBIT_MS = DISK_ORBIT_MS * 6.5;
-const POINTER_RADIUS = 120;
+const POINTER_RADIUS = 150;
 
-// Dengeli ve net nokta yıldız katmanları
+// Keskin ve yüksek kaliteli nokta yıldız katmanları
 const SPECS = [
-  { radius: 0.8, size: 4, opacity: 0.78 },
-  { radius: 1.18, size: 6, opacity: 0.88 },
-  { radius: 1.7, size: 14, opacity: 0.95 },
+  { radius: 0.78, size: 4, opacity: 0.84 },
+  { radius: 1.15, size: 6, opacity: 0.94 },
+  { radius: 1.65, size: 16, opacity: 1 },
 ];
 
 function starSprites() {
@@ -23,11 +23,21 @@ function starSprites() {
 
     if (index === 2) {
       const halo = ctx.createRadialGradient(center, center, 0, center, center, center);
-      halo.addColorStop(0, 'rgba(255,255,255,0.48)');
-      halo.addColorStop(0.28, 'rgba(255,255,255,0.18)');
+      halo.addColorStop(0, 'rgba(255,255,255,0.45)');
+      halo.addColorStop(0.24, 'rgba(255,255,255,0.14)');
       halo.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, size, size);
+
+      // En parlak yıldızlarda ince 4 uçlu astrofotografi parıltısı
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 0.55;
+      ctx.beginPath();
+      ctx.moveTo(center - 4.5, center);
+      ctx.lineTo(center + 4.5, center);
+      ctx.moveTo(center, center - 4.5);
+      ctx.lineTo(center, center + 4.5);
+      ctx.stroke();
     }
 
     ctx.fillStyle = `rgba(255,255,255,${opacity})`;
@@ -106,27 +116,47 @@ export default function Starfield() {
 
         let tx = 0;
         let ty = 0;
+        let targetGlow = 0;
         if (pointer && !motion.matches) {
           const vx = x - pointer.x;
           const vy = y - pointer.y;
           const distance = Math.hypot(vx, vy);
           if (distance < POINTER_RADIUS) {
-            const strength = 23 * Math.pow(1 - distance / POINTER_RADIUS, 2);
+            const proximity = 1 - distance / POINTER_RADIUS;
+            // Yıldızları büyütmeden hafifçe yana kaydır ve parlat
+            const strength = 20 * proximity;
             const unit = Math.max(distance, 8);
             tx = (strength * vx) / unit;
             ty = (strength * vy) / unit;
+            targetGlow = Math.pow(proximity, 1.3);
           }
         }
 
         star.dx += (tx - star.dx) * ease;
         star.dy += (ty - star.dy) * ease;
+        star.glow += (targetGlow - star.glow) * ease;
 
+        const sx = x + star.dx;
+        const sy = y + star.dy;
         const { size } = SPECS[star.tier];
-        ctx.globalAlpha = star.opacity;
+
+        if (star.glow > 0.04) {
+          const haloSize = SPECS[2].size;
+          ctx.globalAlpha = Math.min(1, star.glow * 0.85);
+          ctx.drawImage(
+            sprites[2],
+            sx - haloSize / 2,
+            sy - haloSize / 2,
+            haloSize,
+            haloSize
+          );
+        }
+
+        ctx.globalAlpha = Math.min(1, star.opacity + star.glow * (1 - star.opacity));
         ctx.drawImage(
           sprites[star.tier],
-          x + star.dx - size / 2,
-          y + star.dy - size / 2,
+          sx - size / 2,
+          sy - size / 2,
           size,
           size
         );
@@ -182,7 +212,7 @@ export default function Starfield() {
       height = rect.height;
       if (!width || !height) return;
 
-      dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -197,7 +227,7 @@ export default function Starfield() {
 
       const radius =
         Math.hypot(Math.max(cx, width - cx), Math.max(cy, height - cy)) + 42;
-      const count = Math.ceil((Math.PI * radius * radius) / 1200);
+      const count = Math.ceil((Math.PI * radius * radius) / 4200);
 
       let seed = 7290483;
       const random = () => {
@@ -217,6 +247,7 @@ export default function Starfield() {
           y: r * Math.sin(t),
           dx: 0,
           dy: 0,
+          glow: 0,
           tier,
           opacity,
         };
@@ -240,13 +271,13 @@ export default function Starfield() {
       else {
         angle = 0;
         pointer = null;
-        for (const star of stars) star.dx = star.dy = 0;
+        for (const star of stars) star.dx = star.dy = star.glow = 0;
         draw(0);
       }
     }
 
     function move(event) {
-      if (event.pointerType === 'mouse' && !motion.matches) {
+      if (event.pointerType !== 'touch' && !motion.matches) {
         pointer = { x: event.clientX, y: event.clientY };
       }
     }
@@ -283,7 +314,7 @@ export default function Starfield() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[1] h-full w-full print:hidden"
     />
   );
 }
